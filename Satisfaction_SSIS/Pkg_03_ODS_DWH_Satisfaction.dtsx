@@ -1,0 +1,1432 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/22/2026 7:44:40 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC-INES"
+  DTS:CreatorName="PC-INES\Ines"
+  DTS:DTSID="{5DD3A5F7-1CAC-4C1F-A88B-B2AB817E6521}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Pkg_03_ODS_DWH_Satisfaction"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{EC54B1BD-1CA4-47A7-ADFC-3D2C9C69E6E6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - ODS vers FACT_SATISFACTION"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{398A0413-9E94-4704-961F-75DF8B936875}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - ODS vers FACT_SATISFACTION"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DEST - FACT_SATISFACTION"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FACT_SATISFACTION]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Connections[OleDbConnection]"
+                  connectionManagerID="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Satisfaction_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Ref_Enquete]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Ref_Enquete"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Ref_Enquete]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Enquete]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Ref_Commande]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Ref_Commande"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Ref_Commande]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Commande]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Note_Livraison]"
+                      cachedDataType="ui1"
+                      cachedName="Note_Livraison"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Livraison]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Livraison]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Note_Produit]"
+                      cachedDataType="ui1"
+                      cachedName="Note_Produit"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Produit]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Produit]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Note_Service]"
+                      cachedDataType="ui1"
+                      cachedName="Note_Service"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Service]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Service]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Client_Key]"
+                      cachedDataType="i4"
+                      cachedName="Client_Key"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Client_Key]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Match Output].Columns[Client_Key]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Categorie_Key]"
+                      cachedDataType="i4"
+                      cachedName="Categorie_Key"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Categorie_Key]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Match Output].Columns[Categorie_Key]" />
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].Columns[Date_Key]"
+                      cachedDataType="i4"
+                      cachedName="Date_Key"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Date_Enquete_Key]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Match Output].Columns[Date_Key]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[ID_Fait_Satisfaction]"
+                      dataType="i8"
+                      name="ID_Fait_Satisfaction" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Ref_Enquete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Ref_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Ref_Commande]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Ref_Commande" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Date_Enquete_Key]"
+                      dataType="i4"
+                      name="Date_Enquete_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Client_Key]"
+                      dataType="i4"
+                      name="Client_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Categorie_Key]"
+                      dataType="i4"
+                      name="Categorie_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Livraison]"
+                      dataType="ui1"
+                      name="Note_Livraison" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Produit]"
+                      dataType="ui1"
+                      name="Note_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input].ExternalColumns[Note_Service]"
+                      dataType="ui1"
+                      name="Note_Service" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - CATEGORIE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Libelle_Categorie,
+    Categorie_Key
+FROM dbo.DIM_CATEGORIE_COMMENTAIRE;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    Libelle_Categorie,
+    Categorie_Key
+FROM dbo.DIM_CATEGORIE_COMMENTAIRE;) [refTable]
+where [refTable].[Libelle_Categorie] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Libelle_Categorie" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Categorie_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Commentaire_Categorie]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Connections[OleDbConnection]"
+                  connectionManagerID="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Satisfaction_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input].Columns[Commentaire_Categorie]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Commentaire_Categorie"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Commentaire_Categorie]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Libelle_Categorie</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Match Output].Columns[Categorie_Key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Match Output].Columns[Categorie_Key]"
+                      name="Categorie_Key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Categorie_Key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - CLIENT"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Code_Client,
+    Client_Key
+FROM dbo.DIM_CLIENT;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    Code_Client,
+    Client_Key
+FROM dbo.DIM_CLIENT;) [refTable]
+where [refTable].[Code_Client] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Code_Client" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Client_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Code_Client]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Connections[OleDbConnection]"
+                  connectionManagerID="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Satisfaction_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input].Columns[Code_Client]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Code_Client"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Code_Client]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Code_Client</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Match Output].Columns[Client_Key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Match Output].Columns[Client_Key]"
+                      name="Client_Key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Client_Key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - DATE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    Date_Complete,
+    Date_Key
+FROM dbo.DIM_DATE;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    Date_Complete,
+    Date_Key
+FROM dbo.DIM_DATE;) [refTable]
+where [refTable].[Date_Complete] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Date_Complete" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date_Key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Date_Enquete]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Connections[OleDbConnection]"
+                  connectionManagerID="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Satisfaction_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input].Columns[Date_Enquete]"
+                      cachedDataType="dbDate"
+                      cachedName="Date_Enquete"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Date_Enquete]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Date_Complete</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Match Output].Columns[Date_Key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Match Output].Columns[Date_Key]"
+                      name="Date_Key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Date_Key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - ODS_ENQUETE"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[ODS_ENQUETE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Connections[OleDbConnection]"
+                  connectionManagerID="{B421C242-8E00-4101-A084-FFD4AB425149}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Satisfaction_ODS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[ID_ODS_Enquete]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[ID_ODS_Enquete]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[ID_ODS_Enquete]"
+                      name="ID_ODS_Enquete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Enquete]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Ref_Enquete]"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Enquete]"
+                      name="Ref_Enquete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Commande]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Ref_Commande]"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Ref_Commande]"
+                      name="Ref_Commande"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Code_Client]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Code_Client]"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Code_Client]"
+                      name="Code_Client"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Date_Enquete]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Date_Enquete]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Date_Enquete]"
+                      name="Date_Enquete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Livraison]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Livraison]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Livraison]"
+                      name="Note_Livraison"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Produit]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Produit]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Produit]"
+                      name="Note_Produit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Service]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Service]"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Note_Service]"
+                      name="Note_Service"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Commentaire_Categorie]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Commentaire_Categorie]"
+                      length="100"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].Columns[Commentaire_Categorie]"
+                      name="Commentaire_Categorie"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[ID_ODS_Enquete]"
+                      dataType="i4"
+                      name="ID_ODS_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Ref_Enquete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Ref_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Ref_Commande]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Ref_Commande" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Code_Client]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Code_Client" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Date_Enquete]"
+                      dataType="dbDate"
+                      name="Date_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Livraison]"
+                      dataType="ui1"
+                      name="Note_Livraison" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Produit]"
+                      dataType="ui1"
+                      name="Note_Produit" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Note_Service]"
+                      dataType="ui1"
+                      name="Note_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output].ExternalColumns[Commentaire_Categorie]"
+                      dataType="wstr"
+                      length="100"
+                      name="Commentaire_Categorie" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ID_ODS_Enquete]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ID_ODS_Enquete]"
+                      name="ID_ODS_Enquete" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Ref_Enquete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Ref_Enquete]"
+                      name="Ref_Enquete" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Ref_Commande]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Ref_Commande]"
+                      name="Ref_Commande" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Code_Client]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Code_Client]"
+                      name="Code_Client" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Date_Enquete]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Date_Enquete]"
+                      name="Date_Enquete" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Livraison]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Livraison]"
+                      name="Note_Livraison" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Produit]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Produit]"
+                      name="Note_Produit" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Service]"
+                      dataType="ui1"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Note_Service]"
+                      name="Note_Service" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Commentaire_Categorie]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[Commentaire_Categorie]"
+                      name="Commentaire_Categorie" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output]"
+              endId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output1]"
+              endId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output2]"
+              endId="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - ODS vers FACT_SATISFACTION.Paths[OLE DB Source Output]"
+              endId="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Verifier DIMENSIONS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{61147133-0C10-4111-96F0-E5EDA00096EE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Verifier DIMENSIONS"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}"
+          SQLTask:SqlStatementSource="SELECT&#xA;    (SELECT COUNT(*) FROM dbo.DIM_CLIENT) AS Nb_Clients,&#xA;    (SELECT COUNT(*) FROM dbo.DIM_DATE) AS Nb_Dates,&#xA;    (SELECT COUNT(*) FROM dbo.DIM_CATEGORIE_COMMENTAIRE) AS Nb_Categories;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider FACT_SATISFACTION"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{32794615-C293-4545-A947-05DF86108E76}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider FACT_SATISFACTION"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F6BBD7A6-9C6F-431A-B173-A12A9E916A1D}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.FACT_SATISFACTION;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{242BD96C-7116-4945-BA53-1DD3D756D8FE}"
+      DTS:From="Package\SQL - Verifier DIMENSIONS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL - Vider FACT_SATISFACTION" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{DF3DE6DF-6757-42CE-810B-3277868936E5}"
+      DTS:From="Package\SQL - Vider FACT_SATISFACTION"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT - ODS vers FACT_SATISFACTION" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="258.666666666667,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION"
+          TopLeft="224.374989969656,288.133319943746" />
+        <NodeLayout
+          Size="209.333333333334,42.6666666666667"
+          Id="Package\SQL - Verifier DIMENSIONS"
+          TopLeft="81.8749963399026,50.2333312877019" />
+        <NodeLayout
+          Size="238.666666666667,42.6666666666667"
+          Id="Package\SQL - Vider FACT_SATISFACTION"
+          TopLeft="143.124993601814,158.049992654324" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="186.54166300657,92.8999979543683">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75.916663928578,65.1499946999553"
+              Start="0,0"
+              End="75.916663928578,57.6499946999553">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5749973499776" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.5749973499776"
+                    Point2="0,32.5749973499776"
+                    Point3="4,32.5749973499776" />
+                  <mssgle:LineSegment
+                    End="71.916663928578,32.5749973499776" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71.916663928578,32.5749973499776"
+                    Point2="75.916663928578,32.5749973499776"
+                    Point3="75.916663928578,36.5749973499776" />
+                  <mssgle:LineSegment
+                    End="75.916663928578,57.6499946999553" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="262.458326935148,200.71665932099">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="91.2499963678421,87.4166606227558"
+              Start="0,0"
+              End="91.2499963678421,79.9166606227558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.7083303113779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.7083303113779"
+                    Point2="0,43.7083303113779"
+                    Point3="4,43.7083303113779" />
+                  <mssgle:LineSegment
+                    End="87.2499963678421,43.7083303113779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="87.2499963678421,43.7083303113779"
+                    Point2="91.2499963678421,43.7083303113779"
+                    Point3="91.2499963678421,47.7083303113779" />
+                  <mssgle:LineSegment
+                    End="91.2499963678421,79.9166606227558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE"
+          TopLeft="203.749990891666,6.49999969005585" />
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT"
+          TopLeft="235.624989466742,91.6499956297878" />
+        <EdgeLayout
+          Id="Package\DFT - ODS vers FACT_SATISFACTION.Paths[OLE DB Source Output]"
+          TopLeft="294.416657558332,49.1666663567225">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.541665241743,42.4833292730652"
+              Start="0,0"
+              End="12.541665241743,34.9833292730652">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.2416646365326" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.2416646365326"
+                    Point2="0,21.2416646365326"
+                    Point3="4,21.2416646365326" />
+                  <mssgle:LineSegment
+                    End="8.54166524174298,21.2416646365326" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.54166524174298,21.2416646365326"
+                    Point2="12.541665241743,21.2416646365326"
+                    Point3="12.541665241743,25.2416646365326" />
+                  <mssgle:LineSegment
+                    End="12.541665241743,34.9833292730652" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="133.333333333334,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE"
+          TopLeft="226.874989857898,176.149991600514" />
+        <EdgeLayout
+          Id="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output]"
+          TopLeft="306.958322800075,134.316662296454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.4166662755111,41.8333293040593"
+              Start="0,0"
+              End="-13.4166662755111,34.3333293040593">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.9166646520297" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.9166646520297"
+                    Point2="0,20.9166646520297"
+                    Point3="-4,20.9166646520297" />
+                  <mssgle:LineSegment
+                    End="-9.41666627551109,20.9166646520297" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.41666627551109,20.9166646520297"
+                    Point2="-13.4166662755111,20.9166646520297"
+                    Point3="-13.4166662755111,24.9166646520297" />
+                  <mssgle:LineSegment
+                    End="-13.4166662755111,34.3333293040593" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-54.8997198565055,25.9166646520297,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE"
+          TopLeft="243.749989103526,293.799985990525" />
+        <EdgeLayout
+          Id="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output1]"
+          TopLeft="293.541656524564,218.81665826718">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.2083325789621,74.9833277233444"
+              Start="0,0"
+              End="32.2083325789621,67.4833277233444">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.4916638616722" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.4916638616722"
+                    Point2="0,37.4916638616722"
+                    Point3="4,37.4916638616722" />
+                  <mssgle:LineSegment
+                    End="28.2083325789621,37.4916638616722" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.2083325789621,37.4916638616722"
+                    Point2="32.2083325789621,37.4916638616722"
+                    Point3="32.2083325789621,41.4916638616722" />
+                  <mssgle:LineSegment
+                    End="32.2083325789621,67.4833277233444" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-32.0872204292689,42.4916638616722,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="217.333333333334,42.6666666666667"
+          Id="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION"
+          TopLeft="478.124978626148,416.216649712722" />
+        <EdgeLayout
+          Id="Package\DFT - ODS vers FACT_SATISFACTION.Paths[Lookup Match Output2]"
+          TopLeft="325.749989103526,336.466652657191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="261.041656189288,79.7499970555307"
+              Start="0,0"
+              End="261.041656189288,72.2499970555307">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.8749985277653" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.8749985277653"
+                    Point2="0,39.8749985277653"
+                    Point3="4,39.8749985277653" />
+                  <mssgle:LineSegment
+                    End="257.041656189288,39.8749985277653" />
+                  <mssgle:CubicBezierSegment
+                    Point1="257.041656189288,39.8749985277653"
+                    Point2="261.041656189288,39.8749985277653"
+                    Point3="261.041656189288,43.8749985277653" />
+                  <mssgle:LineSegment
+                    End="261.041656189288,72.2499970555307" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="82.3294413758939,44.8749985277653,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION\SRC - ODS_ENQUETE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CLIENT">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION\DEST - FACT_SATISFACTION">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION\LKP - CATEGORIE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - ODS vers FACT_SATISFACTION\LKP - DATE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
