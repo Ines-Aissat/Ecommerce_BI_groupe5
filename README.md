@@ -2,7 +2,7 @@
 
 Solution décisionnelle qui croise les **ventes** et les **enquêtes de satisfaction** d’une boutique en ligne de produits informatiques.
 
-**Stack :** SQL Server (SSMS) · SSIS (Visual Studio) · MDX et Power BI *(à venir)*
+**Stack :** SQL Server (SSMS) · SSIS (Visual Studio) · MDX et Power BI (Power BI Desktop) 
 
 ## Architecture
 
