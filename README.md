@@ -17,7 +17,7 @@ flowchart LR
 
 ## Ce que nous avons fait
 
-- Base OLTP : clients, produits, commandes, lignes de commande et enquêtes.
+- Base OLTP : clients, produits, commandes, lignes de commande.
 - Entrepôt en **constellation** (méthode de Kimball).
 - ETL avec contrôle des références, des doublons, des dates et des notes (de 1 à 5).
 
